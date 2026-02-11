@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+        
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+        <title>AxelBase | AES-256 Encryptor</title>
+        <link rel="icon" href="../../AxelLab-Logo.ico" />
+        
+		<link href="../../_app/immutable/assets/0.ByjwcOLM.css" rel="stylesheet">
+		<link href="../../_app/immutable/assets/5.CCN3mGlN.css" rel="stylesheet">
+		<link rel="modulepreload" href="../../_app/immutable/entry/start.DlM3EHLF.js">
+		<link rel="modulepreload" href="../../_app/immutable/chunks/CRKEwt6f.js">
+		<link rel="modulepreload" href="../../_app/immutable/chunks/BYe_Y-uv.js">
+		<link rel="modulepreload" href="../../_app/immutable/chunks/B8UQdAox.js">
+		<link rel="modulepreload" href="../../_app/immutable/chunks/2DBnw3Zt.js">
+		<link rel="modulepreload" href="../../_app/immutable/entry/app.MJTbbwDW.js">
+		<link rel="modulepreload" href="../../_app/immutable/chunks/D2IoQje0.js">
+		<link rel="modulepreload" href="../../_app/immutable/chunks/CGwTrj9x.js">
+		<link rel="modulepreload" href="../../_app/immutable/chunks/ge3K0059.js">
+		<link rel="modulepreload" href="../../_app/immutable/chunks/BhiFIHJC.js">
+		<link rel="modulepreload" href="../../_app/immutable/nodes/0.Bk0hqMHg.js">
+		<link rel="modulepreload" href="../../_app/immutable/chunks/D-rk88N1.js">
+		<link rel="modulepreload" href="../../_app/immutable/chunks/DY9-c_ZA.js">
+		<link rel="modulepreload" href="../../_app/immutable/chunks/59k_L7zo.js">
+		<link rel="modulepreload" href="../../_app/immutable/chunks/xsmHzHgN.js">
+		<link rel="modulepreload" href="../../_app/immutable/nodes/5.C2Qsdrz8.js">
+		<link rel="modulepreload" href="../../_app/immutable/chunks/Bas1NJ3e.js"><!--1apmzc4--><meta name="description" content="Understand why AES-256 in Galois/Counter Mode delivers both strong confidentiality and tamper detection in this client-side encryption utility."/> <meta property="og:title" content="How AES-256-GCM Provides Authenticated Encryption | AES-256 Encryptor Blog"/> <meta property="og:description" content="Understand why AES-256 in Galois/Counter Mode delivers both strong confidentiality and tamper detection in this client-side encryption utility."/> <meta property="og:url" content="../../blog/posts/post2"/> <meta property="og:type" content="article"/> <meta name="twitter:card" content="summary_large_image"/><!----><title>How AES-256-GCM Provides Authenticated Encryption | AES-256 Encryptor Blog</title>
+    </head>
+    <body data-bs-theme="light">
+        <div style="display: contents"><!--[--><!--[--><!----><canvas class="binary-canvas"></canvas> <header class="fixed-top px-3 py-3" style="z-index: 1050;"><nav class="glass-panel container d-flex align-items-center justify-content-between py-2 px-4 shadow-lg"><div class="d-flex align-items-center gap-2 gap-md-4"><a href="../../" class="d-flex align-items-center text-decoration-none logo-group svelte-12qhfyh"><img src="../../AxelLab-Logo.ico" alt="Logo" class="navbar-logo me-2 svelte-12qhfyh"/> <span class="fw-bold fs-4 d-none d-sm-inline" style="color: var(--text-main); letter-spacing: -1px;">AxelBase</span></a> <div class="d-flex gap-2 ms-2"><button class="btn btn-outline-dark btn-bubbly px-2 py-2" aria-label="Toggle Theme" style="border-color: var(--glass-border); color: var(--text-main);"><!--[--><i class="bi bi-moon-stars-fill"></i><!--]--></button> <div class="position-relative"><button class="btn btn-lime btn-bubbly d-flex align-items-center gap-2 px-3 py-2 shadow-sm"><i class="bi bi-cup-hot-fill"></i> <span class="d-none d-md-inline small fw-bold">Support</span></button> <!--[!--><!--]--></div></div></div> <ul class="d-none d-lg-flex align-items-center gap-4 m-0 list-unstyled"><li><a class="nav-link-custom" href="../../">Home</a></li> <li><a class="nav-link-custom" href="../../#about">About</a></li> <li><a class="nav-link-custom" href="../../#how-to-use">How to Use</a></li> <li><a class="nav-link-custom" href="../../#faq">FAQ</a></li> <li><a class="btn btn-lime btn-bubbly px-4" href="../../blog">Blog</a></li></ul></nav></header> <main class="container py-5 mt-5 pt-5 min-vh-100"><!--[--><!----><div class="container fade-in post-layout svelte-1apmzc4"><div class="breadcrumbs svelte-1apmzc4"><a href="../../blog" class="svelte-1apmzc4">Blog</a> <span>/</span> <p class="svelte-1apmzc4">How AES-256-GCM Provides Authenticated Encryption</p></div> <article class="prose svelte-1apmzc4"><h1 class="svelte-1apmzc4">How AES-256-GCM Provides Authenticated Encryption</h1> <p class="post-meta svelte-1apmzc4">Published: February 10, 2026</p> <p class="svelte-1apmzc4">AES-256-GCM is the encryption algorithm chosen for this utility because it simultaneously achieves two critical security goals: confidentiality and authenticity. Confidentiality means only someone who knows the correct passphrase can read the original text. Authenticity means any attempt to modify the encrypted message will be instantly detected during decryption.</p> <p class="svelte-1apmzc4">AES stands for Advanced Encryption Standard and the 256 refers to the key length in bits. A longer key exponentially increases the effort required for an attacker to guess it. The GCM part—Galois/Counter Mode—builds on the basic AES block cipher by turning it into a stream cipher while attaching a special authentication tag to every encrypted message.</p> <h2 class="svelte-1apmzc4">The Role of the Authentication Tag</h2> <p class="svelte-1apmzc4">During encryption, GCM calculates a short but cryptographically strong tag based on both the ciphertext and any associated data. This tag is bundled together with the initialization vector and the salt in the final base64 output you see. When you attempt to decrypt, the browser recomputes the tag using the provided passphrase and the received ciphertext. If even one bit has been flipped—whether by accident during copy-paste or deliberately by an attacker—the tags will not match and decryption fails with a clear error.</p> <p class="svelte-1apmzc4">This property protects against many real-world threats. For example, if someone intercepts your encrypted note and tries to change a few words before forwarding it, the recipient will know the message was tampered with. Without authentication, altered ciphertext could silently decrypt to misleading or dangerous content.</p> <h2 class="svelte-1apmzc4">Why Not Just AES-CBC or AES-CTR?</h2> <p class="svelte-1apmzc4">Older modes such as CBC provide confidentiality but offer no built-in way to detect tampering. An attacker who understands the format can sometimes flip bits to produce predictable changes in the decrypted text. Counter mode improves performance but still lacks integrity protection. GCM solves both problems efficiently in modern browsers, which is why it has become the recommended choice for new applications that need strong security without complexity.</p> <p class="svelte-1apmzc4">In this utility the entire GCM process—including tag verification—runs through the Web Crypto API, a carefully audited browser feature available in all major browsers. You get military-grade encryption without installing software or trusting external services.</p> <p class="svelte-1apmzc4">Mastering passphrase selection and safe handling of the resulting ciphertext will further strengthen your protection. Those topics are covered in upcoming articles.</p></article></div><!----><!--]--></main> <footer class="glass-panel mx-3 mb-4 py-3 px-4 shadow"><div class="container d-flex flex-column flex-md-row justify-content-between align-items-center small"><p class="m-0 fw-semibold opacity-75">© 2026 AxelBase <span style="color: var(--accent-color)">AES-256</span> Encryptor</p> <div class="d-flex gap-4 mt-3 mt-md-0"><a href="../../privacy" class="text-decoration-none nav-link-custom">Privacy</a> <a href="../../terms" class="text-decoration-none nav-link-custom">Terms</a></div></div></footer><!----><!--]--> <!--[!--><!--]--><!--]-->
+			
+			<script>
+				{
+					__sveltekit_1jia5zq = {
+						base: new URL("../..", location).pathname.slice(0, -1),
+						assets: "/aes-256"
+					};
+
+					const element = document.currentScript.parentElement;
+
+					Promise.all([
+						import("../../_app/immutable/entry/start.DlM3EHLF.js"),
+						import("../../_app/immutable/entry/app.MJTbbwDW.js")
+					]).then(([kit, app]) => {
+						kit.start(app, element, {
+							node_ids: [0, 5],
+							data: [null,null],
+							form: null,
+							error: null
+						});
+					});
+				}
+			</script>
+		</div>
+    </body>
+</html>

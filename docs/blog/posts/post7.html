@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+        
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+        <title>AxelBase | AES-256 Encryptor</title>
+        <link rel="icon" href="../../AxelLab-Logo.ico" />
+        
+		<link href="../../_app/immutable/assets/0.ByjwcOLM.css" rel="stylesheet">
+		<link href="../../_app/immutable/assets/10.DT2F3hkg.css" rel="stylesheet">
+		<link rel="modulepreload" href="../../_app/immutable/entry/start.DlM3EHLF.js">
+		<link rel="modulepreload" href="../../_app/immutable/chunks/CRKEwt6f.js">
+		<link rel="modulepreload" href="../../_app/immutable/chunks/BYe_Y-uv.js">
+		<link rel="modulepreload" href="../../_app/immutable/chunks/B8UQdAox.js">
+		<link rel="modulepreload" href="../../_app/immutable/chunks/2DBnw3Zt.js">
+		<link rel="modulepreload" href="../../_app/immutable/entry/app.MJTbbwDW.js">
+		<link rel="modulepreload" href="../../_app/immutable/chunks/D2IoQje0.js">
+		<link rel="modulepreload" href="../../_app/immutable/chunks/CGwTrj9x.js">
+		<link rel="modulepreload" href="../../_app/immutable/chunks/ge3K0059.js">
+		<link rel="modulepreload" href="../../_app/immutable/chunks/BhiFIHJC.js">
+		<link rel="modulepreload" href="../../_app/immutable/nodes/0.Bk0hqMHg.js">
+		<link rel="modulepreload" href="../../_app/immutable/chunks/D-rk88N1.js">
+		<link rel="modulepreload" href="../../_app/immutable/chunks/DY9-c_ZA.js">
+		<link rel="modulepreload" href="../../_app/immutable/chunks/59k_L7zo.js">
+		<link rel="modulepreload" href="../../_app/immutable/chunks/xsmHzHgN.js">
+		<link rel="modulepreload" href="../../_app/immutable/nodes/10.C9vuZfDD.js">
+		<link rel="modulepreload" href="../../_app/immutable/chunks/Bas1NJ3e.js"><!--jo8es1--><meta name="description" content="Learn what causes decryption failures in this AES-256 tool and how its error messages help you identify and fix common problems quickly."/> <meta property="og:title" content="Error Handling and What Goes Wrong During Decryption | AES-256 Encryptor Blog"/> <meta property="og:description" content="Learn what causes decryption failures in this AES-256 tool and how its error messages help you identify and fix common problems quickly."/> <meta property="og:url" content="../../blog/posts/post7"/> <meta property="og:type" content="article"/> <meta name="twitter:card" content="summary_large_image"/><!----><title>Error Handling and What Goes Wrong During Decryption | AES-256 Encryptor Blog</title>
+    </head>
+    <body data-bs-theme="light">
+        <div style="display: contents"><!--[--><!--[--><!----><canvas class="binary-canvas"></canvas> <header class="fixed-top px-3 py-3" style="z-index: 1050;"><nav class="glass-panel container d-flex align-items-center justify-content-between py-2 px-4 shadow-lg"><div class="d-flex align-items-center gap-2 gap-md-4"><a href="../../" class="d-flex align-items-center text-decoration-none logo-group svelte-12qhfyh"><img src="../../AxelLab-Logo.ico" alt="Logo" class="navbar-logo me-2 svelte-12qhfyh"/> <span class="fw-bold fs-4 d-none d-sm-inline" style="color: var(--text-main); letter-spacing: -1px;">AxelBase</span></a> <div class="d-flex gap-2 ms-2"><button class="btn btn-outline-dark btn-bubbly px-2 py-2" aria-label="Toggle Theme" style="border-color: var(--glass-border); color: var(--text-main);"><!--[--><i class="bi bi-moon-stars-fill"></i><!--]--></button> <div class="position-relative"><button class="btn btn-lime btn-bubbly d-flex align-items-center gap-2 px-3 py-2 shadow-sm"><i class="bi bi-cup-hot-fill"></i> <span class="d-none d-md-inline small fw-bold">Support</span></button> <!--[!--><!--]--></div></div></div> <ul class="d-none d-lg-flex align-items-center gap-4 m-0 list-unstyled"><li><a class="nav-link-custom" href="../../">Home</a></li> <li><a class="nav-link-custom" href="../../#about">About</a></li> <li><a class="nav-link-custom" href="../../#how-to-use">How to Use</a></li> <li><a class="nav-link-custom" href="../../#faq">FAQ</a></li> <li><a class="btn btn-lime btn-bubbly px-4" href="../../blog">Blog</a></li></ul></nav></header> <main class="container py-5 mt-5 pt-5 min-vh-100"><!--[--><!----><div class="container fade-in post-layout svelte-jo8es1"><div class="breadcrumbs svelte-jo8es1"><a href="../../blog" class="svelte-jo8es1">Blog</a> <span>/</span> <p class="svelte-jo8es1">Error Handling and What Goes Wrong During Decryption</p></div> <article class="prose svelte-jo8es1"><h1 class="svelte-jo8es1">Error Handling and What Goes Wrong During Decryption</h1> <p class="post-meta svelte-jo8es1">Published: February 11, 2026</p> <p class="svelte-jo8es1">Decryption failures are designed to be obvious and informative in this utility. Because AES-256-GCM includes built-in authentication, the tool can reliably detect when something has gone wrong instead of silently producing incorrect or dangerous output. Understanding the common error messages helps you quickly identify and correct the issue without compromising security.</p> <p class="svelte-jo8es1">The most frequent message you will see is related to an incorrect passphrase. When the derived key does not match the one used during encryption, the authentication tag verification fails. The browser throws an OperationError, which the tool catches and displays as a clear warning: Decryption failed. Invalid ciphertext or wrong passphrase. This covers both mistyped passphrases and situations where the ciphertext was altered.</p> <h2 class="svelte-jo8es1">Other Common Causes</h2> <p class="svelte-jo8es1">If the base64 string is incomplete or corrupted—perhaps cut off during copy-paste or modified by a text editor—the tool may fail early when trying to decode the string or extract the salt, initialization vector, and ciphertext. You will usually see a message indicating invalid base64 format or incorrect length. Always paste the full output exactly as generated, including any line breaks if they appear.</p> <p class="svelte-jo8es1">Another possibility is using a different browser or device that handles Web Crypto slightly differently, though this is rare with modern versions of Chrome, Firefox, Edge, and Safari. In those cases, the error is typically the same authentication failure message. The Web Crypto API is standardized, so cross-browser compatibility is excellent for AES-GCM operations.</p> <h2 class="svelte-jo8es1">Best Practices to Avoid Errors</h2> <p class="svelte-jo8es1">Double-check the passphrase for exact spelling, capitalization, and spaces before decrypting. Copy the entire ciphertext in one go rather than selecting parts manually. If sharing via email or chat, consider sending the ciphertext as an attached text file to prevent accidental formatting changes. Test decryption immediately after encryption when possible to confirm everything works as expected.</p> <p class="svelte-jo8es1">Because the tool never guesses or weakens security to force a result, a failed decryption means the data is either inaccessible with the provided passphrase or has been damaged. There is no partial recovery—either the message decrypts perfectly or it does not decrypt at all. This all-or-nothing behavior is a deliberate security feature that prevents leaking information about partial guesses.</p> <p class="svelte-jo8es1">By paying attention to these error messages and following simple handling habits, you can use the utility confidently for both small notes and larger documents while maintaining the highest level of privacy and integrity.</p></article></div><!----><!--]--></main> <footer class="glass-panel mx-3 mb-4 py-3 px-4 shadow"><div class="container d-flex flex-column flex-md-row justify-content-between align-items-center small"><p class="m-0 fw-semibold opacity-75">© 2026 AxelBase <span style="color: var(--accent-color)">AES-256</span> Encryptor</p> <div class="d-flex gap-4 mt-3 mt-md-0"><a href="../../privacy" class="text-decoration-none nav-link-custom">Privacy</a> <a href="../../terms" class="text-decoration-none nav-link-custom">Terms</a></div></div></footer><!----><!--]--> <!--[!--><!--]--><!--]-->
+			
+			<script>
+				{
+					__sveltekit_1jia5zq = {
+						base: new URL("../..", location).pathname.slice(0, -1),
+						assets: "/aes-256"
+					};
+
+					const element = document.currentScript.parentElement;
+
+					Promise.all([
+						import("../../_app/immutable/entry/start.DlM3EHLF.js"),
+						import("../../_app/immutable/entry/app.MJTbbwDW.js")
+					]).then(([kit, app]) => {
+						kit.start(app, element, {
+							node_ids: [0, 10],
+							data: [null,null],
+							form: null,
+							error: null
+						});
+					});
+				}
+			</script>
+		</div>
+    </body>
+</html>

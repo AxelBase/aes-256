@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+        
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+        <title>AxelBase | AES-256 Encryptor</title>
+        <link rel="icon" href="../../AxelLab-Logo.ico" />
+        
+		<link href="../../_app/immutable/assets/0.ByjwcOLM.css" rel="stylesheet">
+		<link href="../../_app/immutable/assets/7.DDytxm_H.css" rel="stylesheet">
+		<link rel="modulepreload" href="../../_app/immutable/entry/start.DlM3EHLF.js">
+		<link rel="modulepreload" href="../../_app/immutable/chunks/CRKEwt6f.js">
+		<link rel="modulepreload" href="../../_app/immutable/chunks/BYe_Y-uv.js">
+		<link rel="modulepreload" href="../../_app/immutable/chunks/B8UQdAox.js">
+		<link rel="modulepreload" href="../../_app/immutable/chunks/2DBnw3Zt.js">
+		<link rel="modulepreload" href="../../_app/immutable/entry/app.MJTbbwDW.js">
+		<link rel="modulepreload" href="../../_app/immutable/chunks/D2IoQje0.js">
+		<link rel="modulepreload" href="../../_app/immutable/chunks/CGwTrj9x.js">
+		<link rel="modulepreload" href="../../_app/immutable/chunks/ge3K0059.js">
+		<link rel="modulepreload" href="../../_app/immutable/chunks/BhiFIHJC.js">
+		<link rel="modulepreload" href="../../_app/immutable/nodes/0.Bk0hqMHg.js">
+		<link rel="modulepreload" href="../../_app/immutable/chunks/D-rk88N1.js">
+		<link rel="modulepreload" href="../../_app/immutable/chunks/DY9-c_ZA.js">
+		<link rel="modulepreload" href="../../_app/immutable/chunks/59k_L7zo.js">
+		<link rel="modulepreload" href="../../_app/immutable/chunks/xsmHzHgN.js">
+		<link rel="modulepreload" href="../../_app/immutable/nodes/7.iK7-NGRd.js">
+		<link rel="modulepreload" href="../../_app/immutable/chunks/Bas1NJ3e.js"><!--led0iy--><meta name="description" content="Explore why random initialization vectors and salts are essential for secure AES-256 encryption and how this tool handles them automatically."/> <meta property="og:title" content="Understanding Initialization Vectors and Salts in Practice | AES-256 Encryptor Blog"/> <meta property="og:description" content="Explore why random initialization vectors and salts are essential for secure AES-256 encryption and how this tool handles them automatically."/> <meta property="og:url" content="../../blog/posts/post4"/> <meta property="og:type" content="article"/> <meta name="twitter:card" content="summary_large_image"/><!----><title>Understanding Initialization Vectors and Salts in Practice | AES-256 Encryptor Blog</title>
+    </head>
+    <body data-bs-theme="light">
+        <div style="display: contents"><!--[--><!--[--><!----><canvas class="binary-canvas"></canvas> <header class="fixed-top px-3 py-3" style="z-index: 1050;"><nav class="glass-panel container d-flex align-items-center justify-content-between py-2 px-4 shadow-lg"><div class="d-flex align-items-center gap-2 gap-md-4"><a href="../../" class="d-flex align-items-center text-decoration-none logo-group svelte-12qhfyh"><img src="../../AxelLab-Logo.ico" alt="Logo" class="navbar-logo me-2 svelte-12qhfyh"/> <span class="fw-bold fs-4 d-none d-sm-inline" style="color: var(--text-main); letter-spacing: -1px;">AxelBase</span></a> <div class="d-flex gap-2 ms-2"><button class="btn btn-outline-dark btn-bubbly px-2 py-2" aria-label="Toggle Theme" style="border-color: var(--glass-border); color: var(--text-main);"><!--[--><i class="bi bi-moon-stars-fill"></i><!--]--></button> <div class="position-relative"><button class="btn btn-lime btn-bubbly d-flex align-items-center gap-2 px-3 py-2 shadow-sm"><i class="bi bi-cup-hot-fill"></i> <span class="d-none d-md-inline small fw-bold">Support</span></button> <!--[!--><!--]--></div></div></div> <ul class="d-none d-lg-flex align-items-center gap-4 m-0 list-unstyled"><li><a class="nav-link-custom" href="../../">Home</a></li> <li><a class="nav-link-custom" href="../../#about">About</a></li> <li><a class="nav-link-custom" href="../../#how-to-use">How to Use</a></li> <li><a class="nav-link-custom" href="../../#faq">FAQ</a></li> <li><a class="btn btn-lime btn-bubbly px-4" href="../../blog">Blog</a></li></ul></nav></header> <main class="container py-5 mt-5 pt-5 min-vh-100"><!--[--><!----><div class="container fade-in post-layout svelte-led0iy"><div class="breadcrumbs svelte-led0iy"><a href="../../blog" class="svelte-led0iy">Blog</a> <span>/</span> <p class="svelte-led0iy">Understanding Initialization Vectors and Salts in Practice</p></div> <article class="prose svelte-led0iy"><h1 class="svelte-led0iy">Understanding Initialization Vectors and Salts in Practice</h1> <p class="post-meta svelte-led0iy">Published: February 11, 2026</p> <p class="svelte-led0iy">Two small but critical pieces make every encryption operation produced by this utility unique and secure: the initialization vector and the salt. Both are generated fresh with every new encryption, and both are safely included in the final base64 string you copy. Understanding their purpose helps you appreciate why reusing the same encrypted output is never a security risk and why decryption only works with the exact matching passphrase.</p> <p class="svelte-led0iy">The initialization vector, often called IV, is a random sequence used in AES-GCM to start the encryption process. Without a unique IV, encrypting the same plaintext with the same key would always produce the identical ciphertext. This predictability could allow an observer to detect patterns, such as repeated messages or similar content. By using a fresh twelve-byte random IV for each encryption, the tool ensures that identical plaintexts result in completely different-looking ciphertexts, even when the same passphrase is used multiple times.</p> <h2 class="svelte-led0iy">The Salt’s Role in Key Derivation</h2> <p class="svelte-led0iy">The salt works together with your passphrase during the PBKDF2 key derivation step. It is a sixteen-byte random value created at the moment you click Encrypt. The salt is fed into PBKDF2 along with your passphrase and the high number of iterations. This produces a unique 256-bit key every single time, even if two people type the exact same passphrase. The salt is then prepended to the final output so the decryption process can recreate the exact same key when you provide the matching passphrase.</p> <p class="svelte-led0iy">Together, the salt and IV eliminate two dangerous shortcuts attackers might try. First, precomputed tables of common passphrases become useless because each salt changes the derived key. Second, analyzing patterns across multiple encrypted messages is prevented because every IV is different. These protections are automatic—you never need to manage or choose them yourself.</p> <h2 class="svelte-led0iy">How They Appear in the Output</h2> <p class="svelte-led0iy">When you receive the base64 ciphertext, it is actually a carefully ordered bundle: first the salt, then the IV, then the actual encrypted data plus the authentication tag. The tool extracts these pieces transparently during decryption. You only paste the full string and enter the passphrase. If any part of that bundle is missing, corrupted, or altered, decryption will fail safely instead of producing incorrect results.</p> <p class="svelte-led0iy">This design follows best practices used in professional cryptographic libraries. By handling salts and IVs correctly and transparently, the utility lets you focus on choosing a strong passphrase and safely sharing or storing the resulting ciphertext without worrying about low-level details.</p> <p class="svelte-led0iy">Next we will look at working with larger text inputs and how to get the best performance while maintaining full security.</p></article></div><!----><!--]--></main> <footer class="glass-panel mx-3 mb-4 py-3 px-4 shadow"><div class="container d-flex flex-column flex-md-row justify-content-between align-items-center small"><p class="m-0 fw-semibold opacity-75">© 2026 AxelBase <span style="color: var(--accent-color)">AES-256</span> Encryptor</p> <div class="d-flex gap-4 mt-3 mt-md-0"><a href="../../privacy" class="text-decoration-none nav-link-custom">Privacy</a> <a href="../../terms" class="text-decoration-none nav-link-custom">Terms</a></div></div></footer><!----><!--]--> <!--[!--><!--]--><!--]-->
+			
+			<script>
+				{
+					__sveltekit_1jia5zq = {
+						base: new URL("../..", location).pathname.slice(0, -1),
+						assets: "/aes-256"
+					};
+
+					const element = document.currentScript.parentElement;
+
+					Promise.all([
+						import("../../_app/immutable/entry/start.DlM3EHLF.js"),
+						import("../../_app/immutable/entry/app.MJTbbwDW.js")
+					]).then(([kit, app]) => {
+						kit.start(app, element, {
+							node_ids: [0, 7],
+							data: [null,null],
+							form: null,
+							error: null
+						});
+					});
+				}
+			</script>
+		</div>
+    </body>
+</html>

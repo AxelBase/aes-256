@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+        
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+        <title>AxelBase | AES-256 Encryptor</title>
+        <link rel="icon" href="../../AxelLab-Logo.ico" />
+        
+		<link href="../../_app/immutable/assets/0.ByjwcOLM.css" rel="stylesheet">
+		<link href="../../_app/immutable/assets/8.DQ8AqMK3.css" rel="stylesheet">
+		<link rel="modulepreload" href="../../_app/immutable/entry/start.DlM3EHLF.js">
+		<link rel="modulepreload" href="../../_app/immutable/chunks/CRKEwt6f.js">
+		<link rel="modulepreload" href="../../_app/immutable/chunks/BYe_Y-uv.js">
+		<link rel="modulepreload" href="../../_app/immutable/chunks/B8UQdAox.js">
+		<link rel="modulepreload" href="../../_app/immutable/chunks/2DBnw3Zt.js">
+		<link rel="modulepreload" href="../../_app/immutable/entry/app.MJTbbwDW.js">
+		<link rel="modulepreload" href="../../_app/immutable/chunks/D2IoQje0.js">
+		<link rel="modulepreload" href="../../_app/immutable/chunks/CGwTrj9x.js">
+		<link rel="modulepreload" href="../../_app/immutable/chunks/ge3K0059.js">
+		<link rel="modulepreload" href="../../_app/immutable/chunks/BhiFIHJC.js">
+		<link rel="modulepreload" href="../../_app/immutable/nodes/0.Bk0hqMHg.js">
+		<link rel="modulepreload" href="../../_app/immutable/chunks/D-rk88N1.js">
+		<link rel="modulepreload" href="../../_app/immutable/chunks/DY9-c_ZA.js">
+		<link rel="modulepreload" href="../../_app/immutable/chunks/59k_L7zo.js">
+		<link rel="modulepreload" href="../../_app/immutable/chunks/xsmHzHgN.js">
+		<link rel="modulepreload" href="../../_app/immutable/nodes/8.DWDyJe6f.js">
+		<link rel="modulepreload" href="../../_app/immutable/chunks/Bas1NJ3e.js"><!--1li990r--><meta name="description" content="Tips and explanations for encrypting and decrypting text up to one million characters efficiently while preserving full security in the browser."/> <meta property="og:title" content="Handling Large Text Inputs Securely | AES-256 Encryptor Blog"/> <meta property="og:description" content="Tips and explanations for encrypting and decrypting text up to one million characters efficiently while preserving full security in the browser."/> <meta property="og:url" content="../../blog/posts/post5"/> <meta property="og:type" content="article"/> <meta name="twitter:card" content="summary_large_image"/><!----><title>Handling Large Text Inputs Securely | AES-256 Encryptor Blog</title>
+    </head>
+    <body data-bs-theme="light">
+        <div style="display: contents"><!--[--><!--[--><!----><canvas class="binary-canvas"></canvas> <header class="fixed-top px-3 py-3" style="z-index: 1050;"><nav class="glass-panel container d-flex align-items-center justify-content-between py-2 px-4 shadow-lg"><div class="d-flex align-items-center gap-2 gap-md-4"><a href="../../" class="d-flex align-items-center text-decoration-none logo-group svelte-12qhfyh"><img src="../../AxelLab-Logo.ico" alt="Logo" class="navbar-logo me-2 svelte-12qhfyh"/> <span class="fw-bold fs-4 d-none d-sm-inline" style="color: var(--text-main); letter-spacing: -1px;">AxelBase</span></a> <div class="d-flex gap-2 ms-2"><button class="btn btn-outline-dark btn-bubbly px-2 py-2" aria-label="Toggle Theme" style="border-color: var(--glass-border); color: var(--text-main);"><!--[--><i class="bi bi-moon-stars-fill"></i><!--]--></button> <div class="position-relative"><button class="btn btn-lime btn-bubbly d-flex align-items-center gap-2 px-3 py-2 shadow-sm"><i class="bi bi-cup-hot-fill"></i> <span class="d-none d-md-inline small fw-bold">Support</span></button> <!--[!--><!--]--></div></div></div> <ul class="d-none d-lg-flex align-items-center gap-4 m-0 list-unstyled"><li><a class="nav-link-custom" href="../../">Home</a></li> <li><a class="nav-link-custom" href="../../#about">About</a></li> <li><a class="nav-link-custom" href="../../#how-to-use">How to Use</a></li> <li><a class="nav-link-custom" href="../../#faq">FAQ</a></li> <li><a class="btn btn-lime btn-bubbly px-4" href="../../blog">Blog</a></li></ul></nav></header> <main class="container py-5 mt-5 pt-5 min-vh-100"><!--[--><!----><div class="container fade-in post-layout svelte-1li990r"><div class="breadcrumbs svelte-1li990r"><a href="../../blog" class="svelte-1li990r">Blog</a> <span>/</span> <p class="svelte-1li990r">Handling Large Text Inputs Securely</p></div> <article class="prose svelte-1li990r"><h1 class="svelte-1li990r">Handling Large Text Inputs Securely</h1> <p class="post-meta svelte-1li990r">Published: February 11, 2026</p> <p class="svelte-1li990r">This utility is designed to handle substantial amounts of text—up to one million characters—making it suitable for encrypting long journal entries, draft emails, project specifications, meeting notes, or entire short documents. Processing such volumes in the browser requires careful balance between security, speed, and memory usage. Fortunately, the Web Crypto API performs AES-256-GCM operations very efficiently, even on mobile devices.</p> <p class="svelte-1li990r">When encrypting large inputs, the tool converts your text to bytes using UTF-8 encoding, which preserves all characters correctly across languages. The encryption itself happens in a single operation because GCM mode supports streaming-like behavior for large data without losing security properties. The resulting ciphertext grows only slightly larger than the original text due to the added salt, initialization vector, and sixteen-byte authentication tag.</p> <h2 class="svelte-1li990r">Performance Expectations</h2> <p class="svelte-1li990r">On a typical modern laptop or recent smartphone, encrypting or decrypting one million characters usually takes less than three seconds. The key derivation step with PBKDF2 remains the same regardless of text size, so passphrase processing time is constant. The actual encryption scales roughly linearly with input length. If you notice longer times, it is usually because the browser is busy with other tabs or extensions.</p> <h2 class="svelte-1li990r">Memory and Best Practices</h2> <p class="svelte-1li990r">Modern browsers allocate generous memory to web pages, so one million characters rarely causes issues. Still, it is good practice to avoid running multiple large encryptions simultaneously in different tabs. After encryption, copy the ciphertext immediately and close the tab if you are working on a low-memory device. The tool does not store anything persistently, so refreshing or closing the page clears all temporary data from memory.</p> <p class="svelte-1li990r">For very large documents, consider breaking content into logical sections and encrypting each separately with different passphrases. This approach adds compartmentalization: compromising one section does not expose the others. It also makes handling and sharing easier since each piece has its own compact ciphertext.</p> <p class="svelte-1li990r">Always verify decryption on the receiving end before relying on the content. Large ciphertexts are more prone to accidental truncation during copy-paste, and the authentication tag will reliably detect such errors by refusing to decrypt.</p> <p class="svelte-1li990r">Choosing a strong passphrase remains the most important factor even with large inputs. The next article discusses exactly how to evaluate and improve passphrase strength for the best possible protection.</p></article></div><!----><!--]--></main> <footer class="glass-panel mx-3 mb-4 py-3 px-4 shadow"><div class="container d-flex flex-column flex-md-row justify-content-between align-items-center small"><p class="m-0 fw-semibold opacity-75">© 2026 AxelBase <span style="color: var(--accent-color)">AES-256</span> Encryptor</p> <div class="d-flex gap-4 mt-3 mt-md-0"><a href="../../privacy" class="text-decoration-none nav-link-custom">Privacy</a> <a href="../../terms" class="text-decoration-none nav-link-custom">Terms</a></div></div></footer><!----><!--]--> <!--[!--><!--]--><!--]-->
+			
+			<script>
+				{
+					__sveltekit_1jia5zq = {
+						base: new URL("../..", location).pathname.slice(0, -1),
+						assets: "/aes-256"
+					};
+
+					const element = document.currentScript.parentElement;
+
+					Promise.all([
+						import("../../_app/immutable/entry/start.DlM3EHLF.js"),
+						import("../../_app/immutable/entry/app.MJTbbwDW.js")
+					]).then(([kit, app]) => {
+						kit.start(app, element, {
+							node_ids: [0, 8],
+							data: [null,null],
+							form: null,
+							error: null
+						});
+					});
+				}
+			</script>
+		</div>
+    </body>
+</html>
